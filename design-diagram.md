@@ -33,14 +33,8 @@ Includes fields like instructor, capacity, dates, price
 
  Each program includes a subcollection: registeredUsers, which stores user details (name, email, paid status, timestamp) at the time of registration.
 
-## 4. events
-Similar to programs, but typically one-time:
 
-Each event includes fields like date, time, and price
-
-Also has a registeredUsers subcollection for tracking attendees
-
-## 5. payments
+## 4. payments
 Tracks payment transactions for both programs and events.
 
 Each document contains userId, itemType ("program" or "event"), itemId, and payment amount
@@ -48,6 +42,6 @@ Each document contains userId, itemType ("program" or "event"), itemId, and paym
 Relation: One-to-Many
 Each user can have multiple payments.
 
-## 6. contacts Us
+## 5. contacts Us
 Stores messages sent via the contact form on the website.
 Fields include sender info and the message content, with a timestamp.
