@@ -1,5 +1,5 @@
-![IMG_5216](https://github.com/user-attachments/assets/80435b63-0a49-4c56-ba65-bdb6f61c8da1)
 
+![image](https://github.com/user-attachments/assets/1b6ec824-42cb-4b26-a6d0-f29bdb9ca496)
 
 
  # Collections Overview
