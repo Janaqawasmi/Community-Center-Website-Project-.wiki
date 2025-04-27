@@ -2,46 +2,64 @@
 ![image](https://github.com/user-attachments/assets/1b6ec824-42cb-4b26-a6d0-f29bdb9ca496)
 
 
- # Collections Overview
-## 1. users
-Stores data about all users (visitors, secretaries, administrators). Each document includes:
+# ## 📄 Database Structure Overview
 
-Basic user information (name, email, phone)
+This diagram presents the full **NoSQL database design** for our project, showing how different collections are organized and how they relate to each other.
 
-Role field to control permissions
+###  Collections and Their Purpose
 
-An array registeredProgramId to list joined programs
+- **siteInfo**  
+  Stores static information about the site like the about text, contact numbers, social media links, address, and images.
 
-NoSQL Relation: Many-to-Many between users and programs, managed via subcollections or references.
+- **workers**  
+  Contains basic information about the center’s workers, including their name, phone number, and email.
 
-## 2. sections
-Represents high-level categories like תוכניות נשים, נוער, תרבות. Each section has:
+- **contactUs**  
+  Captures messages sent through the "Contact Us" form, including user details and message content.
 
-Descriptive fields
+- **Events**  
+  Holds details about special events, such as the event’s title, description, time, location, and related images.
 
-A sectionId for linking programs
+- **Notifications**  
+  Manages notifications sent to users, including the notification title, body, time sent, and the user it was sent to.  
+  ➔ **Relation:** Many-to-many with **Registrations**.
 
-Relation: One-to-Many
-A section contains multiple programs.
+- **payments**  
+  Records payment transactions linked to users and programs. Each payment document stores the user ID, program ID, payment status, price, and timestamp.  
+  ➔ **Relation:** One-to-many with **Programs**.
 
-## 3. programs
-Contains detailed information about courses or recurring programs:
+- **sections**  
+  Groups multiple programs into sections (categories). Each section has a title, description, goals, and images.  
+  ➔ **Relation:** One-to-many with **Programs**.
 
-Linked to a section via sectionId
+- **Programs**  
+  Defines detailed information about each program, such as its title, description, schedule, price, keywords, location, and instructor details. It also contains a **registerUsers** subcollection to track user registrations for the program.
 
-Includes fields like instructor, capacity, dates, price
+- **Registrations**  
+  Stores user registration information, mainly for children registering into programs. It captures child and parent information, including contact details, class info, and groupings.  
+  ➔ **Relation:** Many-to-many with **Notifications** and **Programs**.
 
- Each program includes a subcollection: registeredUsers, which stores user details (name, email, paid status, timestamp) at the time of registration.
+---
 
+### 🔗 Relationships Between Collections
 
-## 4. payments
-Tracks payment transactions for both programs and events.
+- **Notifications ↔ Registrations**:  
+  Many-to-many relationship — a user can receive multiple notifications, and one notification can be sent to multiple users.
 
-Each document contains userId, itemType ("program" or "event"), itemId, and payment amount
+- **Programs ↔ payments**:  
+  One-to-many relationship — each program can have multiple payments associated with it.
 
-Relation: One-to-Many
-Each user can have multiple payments.
+- **sections ↔ Programs**:  
+  One-to-many relationship — each section groups multiple programs.
 
-## 5. contacts Us
-Stores messages sent via the contact form on the website.
-Fields include sender info and the message content, with a timestamp.
+- **Programs ↔ Registrations**:  
+  Many-to-many relationship — multiple users can register for multiple programs.
+
+---
+
+###  Key Design Points
+- Uses **arrays** to allow multiple values (e.g., programs under a section, images).
+- Uses **subcollections** (e.g., `registerUsers` inside Programs) to better organize nested user data.
+- All **IDs** are stored as strings for flexibility.
+- Designed to be **scalable** and **queryable**, supporting indexing, search, and easy updates.
+
