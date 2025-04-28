@@ -2,7 +2,7 @@
 ![image](https://github.com/user-attachments/assets/1b6ec824-42cb-4b26-a6d0-f29bdb9ca496)
 
 
-#  📄 Database Structure Overview
+# Database Structure Overview
 
 This diagram presents the full **NoSQL database design** for our project, showing how different collections are organized and how they relate to each other.
 
@@ -41,7 +41,7 @@ This diagram presents the full **NoSQL database design** for our project, showin
 
 ---
 
-### 🔗 Relationships Between Collections
+###  Relationships Between Collections
 
 - **Notifications ↔ Registrations**:  
   Many-to-many relationship — a user can receive multiple notifications, and one notification can be sent to multiple users.
