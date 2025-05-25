@@ -38,8 +38,8 @@ The purpose of these tests is to **increase confidence in the system's reliabili
 - [shahd abedat]
 - [jana qwasmi]
 - [malak ashhab]
-- [nadinr batarseh]
-- [demal dwayat]
+- [nadine batarseh]
+- [deema dwayat]
 
 ---
 
