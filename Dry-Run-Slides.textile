@@ -38,9 +38,9 @@
 
 <strong>הגנה על טופס ההרשמה:</strong>  
 הטופס פתוח לציבור, ועלה חשש לשימוש לרעה (שליחת נתונים מזויפים על ידי בוטים).  
-כדי למנוע שליחות חוזרות לא מבוקרות, בחרנו להשתמש ב־<strong>Firebase Anonymous Authentication & Recaptcha </strong> –  
+כדי למנוע שליחות חוזרות לא מבוקרות, בחרנו להשתמש ב־<strong>Firebase Anonymous Authentication</strong> –  
 מנגנון שמקצה מזהה ייחודי לכל משתמש גם בלי הרשמה, ומאפשר מעקב אחרי הפעילות.
-
+וגם השתמשנו ב <strong>Recaptcha</strong>
 <br>
 
 <h2><strong>ולידציה ובדיקות אבטחה</strong></h2>
